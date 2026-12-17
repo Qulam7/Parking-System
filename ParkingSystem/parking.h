@@ -1,1 +1,31 @@
-#pragma once
+#ifndef PARKING_H
+#define PARKING_H
+typedef struct {
+    char firstName[30];
+    char lastName[30];
+} Owner;
+typedef struct {
+    int hours;
+    int minutes;
+} EntryTime;
+typedef enum {
+    SUV,
+	CAR,
+	MOTORCYCLE,
+	VAN
+} VehicleType;
+typedef enum {
+	ACTIVE,
+	COMPLETED
+} ParkingStatus;
+typedef struct {
+    int id;
+    int parkingSpot;
+    VehicleType vehicleType;
+    Owner owner;
+	EntryTime entryTime;
+    double hourlyRate;
+    ParkingStatus parkingStatus;
+    char plateNumber[15];
+} ParkingRecord;
+#endif
