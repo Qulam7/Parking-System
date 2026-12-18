@@ -28,4 +28,6 @@ typedef struct {
     ParkingStatus parkingStatus;
     char plateNumber[15];
 } ParkingRecord;
+void addVehicle(ParkingRecord* records, int* count, int capacity);
+void displayVehicle(const ParkingRecord* records, int count);
 #endif

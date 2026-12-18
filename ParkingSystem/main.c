@@ -1,8 +1,16 @@
 #include <stdio.h>
 #include "parking.h"
+#include <stdlib.h>
 #pragma warning(disable:4996) 
 int main()
 {
+	int count = 0;
+	int capacity = 100;
+	ParkingRecord* records = malloc(capacity * sizeof(ParkingRecord));
+	if (records == NULL) {
+		printf("Memory allocation failed!\n");
+		return 1;
+	}
 	int choice;
 	do {
 		printf("==== Welcome to the Parking System! ====\n");
@@ -19,7 +27,7 @@ int main()
 		scanf("%d", &choice);
 		switch (choice) {
 		case 1:
-			printf("Add Vehicle\n");
+			addVehicle(records, &count, capacity);
 			break;
 
 		case 2:
@@ -43,11 +51,11 @@ int main()
 			break;
 
 		case 7:
-			printf("Display All Vehicles\n");
+			displayVehicle(records,count);
 			break;
 
 		case 8:
-			printf("Show Total Records\n");
+			printf("Total Records: %d\n", count);
 			break;
 
 		case 0:
@@ -58,5 +66,6 @@ int main()
 			printf("Invalid choice!\n");
 		}
 	} while (choice != 0);
+	free(records);
 	return 0;
 }
