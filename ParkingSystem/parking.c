@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include "parking.h"
+#include <string.h>
 #pragma warning(disable:4996)
 void addVehicle(ParkingRecord* records, int* count, int capacity) {
     if (*count >=capacity) {
@@ -20,7 +21,7 @@ void addVehicle(ParkingRecord* records, int* count, int capacity) {
 	scanf("%d", &records[*count].entryTime.hours);
 	printf("Enter your entry minutes: ");
 	scanf("%d", &records[*count].entryTime.minutes);
-	printf("Enter your hourly rate: ");
+	printf("Enter your hourly rate: AZN ");
 	scanf("%lf", &records[*count].hourlyRate);
 	printf("Enter your vehicle type (0 for SUV, 1 for CAR, 2 for MOTORCYCLE, 3 for VAN): ");
 	int type;
@@ -45,7 +46,7 @@ void displayVehicle(const ParkingRecord* records, int count) {
 		printf("Plate Number: %s\n", records[i].plateNumber);
 		printf("Owner: %s %s\n", records[i].owner.firstName, records[i].owner.lastName);
 		printf("Entry Time: %02d:%02d\n", records[i].entryTime.hours, records[i].entryTime.minutes);
-		printf("Hourly Rate: %.2f\n", records[i].hourlyRate);
+		printf("Hourly Rate: AZN %.2lf\n", records[i].hourlyRate);
 		printf("Vehicle Type: ");
 		switch (records[i].vehicleType) {
 		case SUV:
@@ -65,5 +66,334 @@ void displayVehicle(const ParkingRecord* records, int count) {
 			break;
 		}
 		printf("Parking Status: %s\n", records[i].parkingStatus == ACTIVE ? "ACTIVE" : "COMPLETED");
+	}
+}
+void searchVehicle(const ParkingRecord* records, int count) {
+	if (count == 0) {
+		printf("No records to search.\n");
+		return;
+	}
+	int choice;
+	printf("1. Search by ID\n");
+	printf("2. Search by Plate Number\n");
+	printf("3. Search by Parking Spot\n");
+	printf("4. Search by Owner First Name\n");
+	printf("5. Search by Owner Last Name\n");
+	printf("6. Search by Vehicle Type\n");
+	printf("7. Search by Entry Hour\n");
+	printf("8. Search by Entry Minutes\n");
+	printf("9. Search by Hourly Rate\n");
+	printf("10. Search by Parking Status\n");
+	printf("0. Exit\n");
+	printf("Enter your choice: ");
+	scanf("%d", &choice);
+	switch (choice) {
+	case 1: {
+		int id;
+		printf("Enter ID to search: ");
+		scanf("%d", &id);
+		for (int i = 0; i < count; i++) {
+			if (records[i].id == id) {
+				displayVehicle(&records[i], 1);
+				return;
+			}
+		}
+		printf("No record found with ID %d.\n", id);
+		break;
+	}
+	case 2: {
+		char plateNumber[15];
+		printf("Enter Plate Number to search: ");
+		scanf("%14s", plateNumber);
+		int found = 0;
+		for (int i = 0; i < count; i++) {
+			if (strcmp(records[i].plateNumber, plateNumber) == 0) {
+				displayVehicle(&records[i], 1);
+				found = 1;
+			}
+		}
+		if (!found) {
+			printf("No record found with Plate Number %s.\n", plateNumber);
+		}
+		break;
+	}
+	case 3: {
+		int parkingSpot;
+		printf("Enter Parking Spot to search: ");
+		scanf("%d", &parkingSpot);
+		int found = 0;
+		for (int i = 0; i < count; i++) {
+			if (records[i].parkingSpot == parkingSpot) {
+				displayVehicle(&records[i], 1);
+				found = 1;
+			}
+		}
+		if (!found) {
+			printf("No record found with Parking Spot %d.\n", parkingSpot);
+		}
+		break;
+	}
+	case 4: {
+		char firstName[30];
+		printf("Enter Owner First Name to search: ");
+		scanf("%29s", firstName);
+		int found = 0;
+		for (int i = 0; i < count; i++) {
+			if (strcmp(records[i].owner.firstName, firstName) == 0) {
+				displayVehicle(&records[i], 1);
+				found = 1;
+			}
+		}
+		if (!found) {
+			printf("No record found with Owner First Name %s.\n", firstName);
+		}
+		break;
+	}
+	case 5: {
+		char lastName[30];
+		printf("Enter Owner Last Name to search: ");
+		scanf("%29s", lastName);
+		int found = 0;
+		for (int i = 0; i < count; i++) {
+			if (strcmp(records[i].owner.lastName, lastName) == 0) {
+				displayVehicle(&records[i], 1);
+				found = 1;
+			}
+		}
+		if (!found) {
+			printf("No record found with Owner Last Name %s.\n", lastName);
+		}
+		break;
+	}
+	case 6: {
+		int vehicleType;
+		printf("Enter Vehicle Type to search (0 for SUV, 1 for CAR, 2 for MOTORCYCLE, 3 for VAN): ");
+		scanf("%d", &vehicleType);
+		if (vehicleType < 0 || vehicleType > 3) {
+			printf("Invalid vehicle type!\n");
+			return;
+		}
+		int found = 0;
+		for (int i = 0; i < count; i++) {
+			if (records[i].vehicleType == vehicleType) {
+				displayVehicle(&records[i], 1);
+				found = 1;
+			}
+		}
+		if (!found) {
+			printf("No record found with Vehicle Type %d.\n", vehicleType);
+		}
+		break;
+	}
+	case 7: {
+		int entryHour;
+		printf("Enter Entry Hour to search: ");
+		scanf("%d", &entryHour);
+		if (entryHour < 0 || entryHour > 23) {
+			printf("Invalid entry hour!\n");
+			return;
+		}
+		int found = 0;
+		for (int i = 0; i < count; i++) {
+			if (records[i].entryTime.hours == entryHour) {
+				displayVehicle(&records[i], 1);
+				found = 1;
+			}
+		}
+		if (!found) {
+			printf("No record found with Entry Hour %d.\n", entryHour);
+		}
+		break;
+	}
+	case 8: {
+		int entryMinutes;
+		printf("Enter Entry Minutes to search: ");
+		scanf("%d", &entryMinutes);
+		if (entryMinutes < 0 || entryMinutes > 59) {
+			printf("Invalid entry minutes!\n");
+			return;
+		}
+		int found = 0;
+		for (int i = 0; i < count; i++) {
+			if (records[i].entryTime.minutes == entryMinutes) {
+				displayVehicle(&records[i], 1);
+				found = 1;
+			}
+		}
+		if (!found) {
+			printf("No record found with Entry Minutes %d.\n", entryMinutes);
+		}
+		break;
+	}
+	case 9: {
+		double hourlyRate;
+		printf("Enter Hourly Rate to search: AZN ");
+		scanf("%lf", &hourlyRate);
+		int found = 0;
+		for (int i = 0; i < count; i++) {
+			if (records[i].hourlyRate == hourlyRate) {
+				displayVehicle(&records[i], 1);
+				found = 1;
+			}
+		}
+		if (!found) {
+			printf("No record found with Hourly Rate %.2f.\n", hourlyRate);
+		}
+		break;
+	}
+	case 10: {
+		int parkingStatus;
+		printf("Enter Parking Status to search (0 for ACTIVE, 1 for COMPLETED): ");
+		scanf("%d", &parkingStatus);
+		if (parkingStatus < 0 || parkingStatus > 1) {
+			printf("Invalid parking status!\n");
+			return;
+		}
+		int found = 0;
+		for (int i = 0; i < count; i++) {
+			if (records[i].parkingStatus == parkingStatus) {
+				displayVehicle(&records[i], 1);
+				found = 1;
+			}
+		}
+		if (!found) {
+			printf("No record found with Parking Status %d.\n", parkingStatus);
+		}
+		break;
+	}
+	case 0: {
+		return;
+	}
+	default:
+		printf("Invalid choice!\n");
+		break;
+	}
+}
+void filterVehicles(const ParkingRecord* records, int count) {
+	if (count == 0) {
+		printf("No records available!\n");
+		return;
+	}
+	int useType = 0;
+	int useStatus = 0;
+	int useRate = 0;
+	int useID = 0;
+	int useSpot = 0;
+	int useplate = 0;
+	int useFirstName = 0;
+	int useLastName = 0;
+	int useEntryHour = 0;
+	int useEntryMinutes = 0;
+	int entryHour = 0;
+	int entryMinutes = 0;
+	char firstName[30];
+	char lastName[30];
+	char plateNumber[15];
+	int parkingSpot = 0;
+	int ID = 0;
+	int type = 0;
+	int status = 0;
+	double rate = 0;
+	printf("Filter by Vehicle Type? (1 for Yes, 0 for No): ");
+	scanf("%d", &useType);
+	if (useType == 1) {
+		printf("Enter Vehicle Type to search (0 for SUV, 1 for CAR, 2 for MOTORCYCLE, 3 for VAN): ");
+		scanf("%d", &type);
+	}
+	printf("Filter by Parking Status? (1 for Yes, 0 for No): ");
+	scanf("%d", &useStatus);
+	if (useStatus == 1) {
+		printf("Enter Parking Status to search (0 for ACTIVE, 1 for COMPLETED): ");
+		scanf("%d", &status);
+	}
+	printf("Filter by Hourly Rate? (1 for Yes, 0 for No): ");
+	scanf("%d", &useRate);
+	if (useRate == 1) {
+		printf("Enter Hourly Rate to search: AZN ");
+		scanf("%lf", &rate);
+	}
+	printf("Filter by ID? (1 for Yes, 0 for No): ");
+	scanf("%d", &useID);
+	if (useID == 1) {
+		printf("Enter ID to search: ");
+		scanf("%d", &ID);
+	}
+	printf("Filter by Parking Spot? (1 for Yes, 0 for No): ");
+	scanf("%d", &useSpot);
+	if (useSpot == 1) {
+		printf("Enter Parking Spot to search: ");
+		scanf("%d", &parkingSpot);
+	}
+	printf("Filter by Plate Number? (1 for Yes, 0 for No): ");
+	scanf("%d", &useplate);
+	if (useplate == 1) {
+		printf("Enter Plate Number to search: ");
+		scanf("%14s", plateNumber);
+	}
+	printf("Filter by First Name? (1 for Yes, 0 for No): ");
+	scanf("%d", &useFirstName);
+	if (useFirstName == 1) {
+		printf("Enter First Name to search: ");
+		scanf("%29s", firstName);
+	}
+	printf("Filter by Last Name? (1 for Yes, 0 for No): ");
+	scanf("%d", &useLastName);
+	if (useLastName == 1) {
+		printf("Enter Last Name to search: ");
+		scanf("%29s", lastName);
+	}
+	printf("Filter by Entry Hour? (1 for Yes, 0 for No): ");
+	scanf("%d", &useEntryHour);
+	if (useEntryHour == 1) {
+		printf("Enter Entry Hour to search: ");
+		scanf("%d", &entryHour);	}
+	printf("Filter by Entry Minutes? (1 for Yes, 0 for No): ");
+	scanf("%d", &useEntryMinutes);
+	if (useEntryMinutes == 1) {
+		printf("Enter Entry Minutes to search: ");
+		scanf("%d", &entryMinutes);
+	}
+	int found = 0;
+	for (int i = 0; i < count; i++) {
+		int match = 1;
+		if (useType && records[i].vehicleType != type) {
+			match = 0;
+		}
+		if (useStatus && records[i].parkingStatus != status) {
+			match = 0;
+		}
+		if (useRate && records[i].hourlyRate != rate) {
+			match = 0;
+		}
+		if (useID && records[i].id != ID){
+			match = 0;
+		}
+		if (useSpot && records[i].parkingSpot != parkingSpot) {
+			match = 0;
+		}
+		if (useplate && strcmp(records[i].plateNumber, plateNumber) != 0) {
+			match = 0;
+		}
+		if (useFirstName && strcmp(records[i].owner.firstName, firstName) != 0) {
+			match = 0;
+		}
+		if (useLastName && strcmp(records[i].owner.lastName, lastName) != 0) {
+			match = 0;
+		}
+		if (useEntryHour && records[i].entryTime.hours != entryHour) {
+			match = 0;
+		}
+		if (useEntryMinutes && records[i].entryTime.minutes != entryMinutes) {
+			match = 0;
+		}
+
+		if (match) {
+			displayVehicle(&records[i], 1);
+			found = 1;
+		}
+		
+	}
+	if (found == 0) {
+		printf("No records found matching the filter\n");
 	}
 }

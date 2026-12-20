@@ -35,11 +35,11 @@ int main()
 			break;
 
 		case 2:
-			printf("Search Vehicles\n");
+			searchVehicle(records, count);
 			break;
 
 		case 3:
-			printf("Filter Vehicles\n");
+			filterVehicles(records, count);
 			break;
 
 		case 4:

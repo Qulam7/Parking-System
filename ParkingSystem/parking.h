@@ -30,4 +30,6 @@ typedef struct {
 } ParkingRecord;
 void addVehicle(ParkingRecord* records, int* count, int capacity);
 void displayVehicle(const ParkingRecord* records, int count);
+void searchVehicle(const ParkingRecord* records, int count);
+void filterVehicles(const ParkingRecord* records, int count);
 #endif
