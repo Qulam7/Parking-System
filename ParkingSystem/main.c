@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include "storage.h"
 #include "parking.h"
 #include <stdlib.h>
 #pragma warning(disable:4996) 
@@ -11,6 +12,9 @@ int main()
 		printf("Memory allocation failed!\n");
 		return 1;
 	}
+	
+	loadRecordsFromFile(records, &count, capacity);
+
 	int choice;
 	do {
 		printf("==== Welcome to the Parking System! ====\n");
@@ -66,6 +70,7 @@ int main()
 			printf("Invalid choice!\n");
 		}
 	} while (choice != 0);
+	saveRecordsToFile(records, count);
 	free(records);
 	return 0;
 }
