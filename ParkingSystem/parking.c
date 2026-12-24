@@ -515,3 +515,103 @@ void deleteVehicle(ParkingRecord* records, int* count) {
 	(*count)--;
 	printf("Vehicle with ID %d deleted successfully!\n", id);
 }
+void sortVehicles(ParkingRecord* records, int count) {
+	if (count == 0) {
+		printf("No records available to sort!\n");
+		return;
+	}
+	if (count < 2)
+	{
+		printf("No need for sorting\n");
+		return;
+	}
+	int choice;
+	printf("Sort by:\n");
+	printf("1. ID\n");
+	printf("2. Parking Spot\n");
+	printf("3. Plate Number\n");
+	printf("4. Owner First Name\n");
+	printf("5. Owner Last Name\n");
+	printf("6. Vehicle Type\n");
+	printf("7. Entry Hour\n");
+	printf("8. Entry Minutes\n");
+	printf("9. Hourly Rate\n");
+	printf("10. Parking Status\n");
+	printf("0. Back to Main Menu\n");
+	printf("Enter your choice: ");
+	scanf("%d", &choice);
+	if (choice < 0 || choice > 10) {
+		printf("Invalid choice!\n");
+		return;
+	}
+	if (choice == 0)
+	{
+		return;
+	}
+	for (int i = 0; i < count - 1; i++) {
+		for (int j = 0; j < count - i - 1; j++) {
+			int swapneeded = 0;
+			switch (choice) {
+			case 1:
+				if (records[j].id > records[j + 1].id) {
+					swapneeded = 1;
+				}
+				break;
+			
+		    case 2:
+				if (records[j].parkingSpot > records[j + 1].parkingSpot) {
+				swapneeded = 1;
+			}
+			break;
+			case 3:
+				if (strcmp(records[j].plateNumber, records[j + 1].plateNumber) > 0) {
+					swapneeded = 1;
+				}
+				break;
+			case 4:
+				if (strcmp(records[j].owner.firstName, records[j + 1].owner.firstName) > 0) {
+					swapneeded = 1;
+				}
+				break;
+			case 5:
+				if (strcmp(records[j].owner.lastName, records[j + 1].owner.lastName) > 0) {
+					swapneeded = 1;
+				}
+				break;
+			case 6:
+				if (records[j].vehicleType > records[j + 1].vehicleType) {
+					swapneeded = 1;
+				}
+				break;
+			case 7:
+				if (records[j].entryTime.hours > records[j + 1].entryTime.hours) {
+					swapneeded = 1;
+				}
+				break;
+			case 8:
+				if (records[j].entryTime.minutes > records[j + 1].entryTime.minutes) {
+					swapneeded = 1;
+				}
+				break;
+			case 9:
+				if (records[j].hourlyRate > records[j + 1].hourlyRate) {
+					swapneeded = 1;
+				}
+				break;
+			case 10:
+				if (records[j].parkingStatus > records[j + 1].parkingStatus) {
+					swapneeded = 1;
+				}
+				break;
+			}
+			if (swapneeded) {
+				ParkingRecord temp = records[j];
+			    records[j] = records[j + 1];
+				records[j + 1] = temp;
+			}
+		}
+
+	}
+	printf("Records sorted successfully!\n");
+	displayVehicle(records, count);
+}

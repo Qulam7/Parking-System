@@ -18,9 +18,9 @@ The purpose of this project is to manage vehicle registration and parking record
 - Filter parking records
 - Edit vehicle information
 - Delete parking records
-## Planned Features
 - Sort records by different attributes
 - Command-line arguments
+## Planned Features
 - Input validation and error handling
 - Check out and payment system
 

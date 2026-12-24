@@ -34,4 +34,5 @@ void searchVehicle(const ParkingRecord* records, int count);
 void filterVehicles(const ParkingRecord* records, int count);
 void editVehicle(ParkingRecord* records, int count);
 void deleteVehicle(ParkingRecord* records, int* count);
+void sortVehicles(ParkingRecord* records, int count);
 #endif

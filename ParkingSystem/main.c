@@ -2,8 +2,9 @@
 #include "storage.h"
 #include "parking.h"
 #include <stdlib.h>
+#include <string.h>
 #pragma warning(disable:4996) 
-int main()
+int main(int argc, char* argv[])
 {
 	int count = 0;
 	int capacity = 100;
@@ -14,7 +15,26 @@ int main()
 	}
 	
 	loadRecordsFromFile(records, &count, capacity);
-
+	if (argc == 2) {
+		if (strcmp(argv[1], "--count") == 0) {
+			printf("Total records: %d\n", count);
+		}
+		else if (strcmp(argv[1], "--list") == 0) {
+			displayVehicle(records, count);
+		}
+		else {
+			printf("Invalid Argument!\n");
+			free(records);
+			return 1;
+		}
+		free(records);
+		return 0;
+	}
+	if (argc > 2) {
+		printf("Too many arguments!\n");
+		free(records);
+		return 1;
+	}
 	int choice;
 	do {
 		printf("==== Welcome to the Parking System! ====\n");
@@ -51,7 +71,7 @@ int main()
 			break;
 
 		case 6:
-			printf("Sort Vehicles\n");
+			sortVehicles(records, count);
 			break;
 
 		case 7:
