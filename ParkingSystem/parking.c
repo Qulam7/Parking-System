@@ -397,3 +397,121 @@ void filterVehicles(const ParkingRecord* records, int count) {
 		printf("No records found matching the filter\n");
 	}
 }
+void editVehicle(ParkingRecord* records, int count) {
+	if (count == 0) {
+		printf("No records available to edit!\n");
+		return;
+	}
+	int id;
+	printf("Enter the ID of the vehicle to edit: ");
+	scanf("%d", &id);
+	int index = -1;
+	for (int i = 0; i < count; i++) {
+		if (records[i].id == id) {
+			index = i;
+			displayVehicle(&records[i], 1);
+			break;
+		}
+	}
+	if (index == -1) {
+		printf("No record found with ID %d.\n", id);
+		return;
+	}
+	printf("Editing vehicle with ID %d:\n", id);
+	printf("1.Change Plate Number\n");
+	printf("2.Change Parking Spot\n");
+	printf("3.Change Owner First Name\n");
+	printf("4.Change Owner Last Name\n");
+	printf("5.Change Vehicle Type\n");
+	printf("6.Change Entry Hour\n");
+	printf("7.Change Entry Minutes\n");
+	printf("8.Change Hourly Rate\n");
+	printf("9.Change Parking Status\n");
+	printf("10.Back to Main Menu\n");
+	int type;
+	scanf("%d", &type);
+	if (type < 1 || type > 10) {
+		printf("Invalid option!\n");
+		return;
+	}
+	switch (type) {
+		case 1:
+			printf("Enter new Plate Number: ");
+			scanf("%14s", records[index].plateNumber);
+			break;
+		case 2:
+			printf("Enter new Parking Spot: ");
+			scanf("%d", &records[index].parkingSpot);
+			break;
+		case 3:
+			printf("Enter new First Name: ");
+			scanf("%29s", records[index].owner.firstName);
+			break;
+		case 4:
+			printf("Enter new Last Name: ");
+			scanf("%29s", records[index].owner.lastName);
+			break;
+		case 5:
+			printf("Enter new Vehicle Type (0 for SUV, 1 for CAR, 2 for MOTORCYCLE, 3 for VAN): ");
+			int a=-1;
+			scanf("%d", &a);
+			if (a < 0 || a > 3) {
+				printf("Invalid vehicle type!\n");
+				return;
+			}
+			records[index].vehicleType = a;
+			break;
+		case 6:
+			printf("Enter new Entry Hour: ");
+			scanf("%d", &records[index].entryTime.hours);
+			break;
+		case 7:
+			printf("Enter new Entry Minutes: ");
+			scanf("%d", &records[index].entryTime.minutes);
+			break;
+		case 8:
+			printf("Enter new Hourly Rate: ");
+			scanf("%lf", &records[index].hourlyRate);
+			break;
+		case 9:
+			printf("Enter new Parking Status (0 for Active, 1 for Completed): ");
+			a = -1;
+			scanf("%d", &a);
+			if (a < 0 || a > 1) {
+				printf("Invalid Parking Status!\n");
+				return;
+			}
+			records[index].parkingStatus = a;
+			break;
+		case 10:
+			return;
+		default:
+			printf("Invalid option!\n");
+	}
+	printf("Vehicle with ID %d updated successfully!\n", id);
+}
+void deleteVehicle(ParkingRecord* records, int* count) {
+	if (*count == 0) {
+		printf("No records available to delete!\n");
+		return;
+	}
+	int id;
+	printf("Enter the ID of the vehicle to delete: ");
+	scanf("%d", &id);
+	int index = -1;
+	for (int i = 0; i < *count; i++) {
+		if (records[i].id == id) {
+			index = i;
+			break;
+		}
+	}
+	if (index == -1) {
+		printf("No record found with ID %d.\n", id);
+		return;
+	}
+	for (int i = index; i < *count - 1; i++) {
+		records[i] = records[i + 1];
+	}
+	(*count)--;
+	printf("Vehicle with ID %d deleted successfully!\n", id);
+}

@@ -14,16 +14,15 @@ The purpose of this project is to manage vehicle registration and parking record
 - Dynamic memory allocation
 - Interactive command-line menu
 -  Save and load data using files
-
-## Planned Features
-
 - Search vehicles by different attributes
 - Filter parking records
 - Edit vehicle information
 - Delete parking records
+## Planned Features
 - Sort records by different attributes
 - Command-line arguments
 - Input validation and error handling
+- Check out and payment system
 
 ## Technologies and Concepts
 

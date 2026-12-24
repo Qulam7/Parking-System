@@ -43,11 +43,11 @@ int main()
 			break;
 
 		case 4:
-			printf("Edit Vehicles\n");
+			editVehicle(records, count);
 			break;
 
 		case 5:
-			printf("Delete Vehicle\n");
+			deleteVehicle(records, &count);
 			break;
 
 		case 6:
