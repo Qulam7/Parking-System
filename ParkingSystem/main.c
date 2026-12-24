@@ -46,6 +46,7 @@ int main(int argc, char* argv[])
 		printf("6. Sort Vehicles\n");
 		printf("7. Display All Vehicles\n");
 		printf("8. Show Total Records\n");
+		printf("9. Checkout and Payment System\n");
 		printf("0. Exit\n");
 		printf("Enter your choice: ");
 		scanf("%d", &choice);
@@ -80,6 +81,9 @@ int main(int argc, char* argv[])
 
 		case 8:
 			printf("Total Records: %d\n", count);
+			break;
+		case 9:
+			checkoutAndPayment(records, count);
 			break;
 
 		case 0:

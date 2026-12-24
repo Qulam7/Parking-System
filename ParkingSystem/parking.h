@@ -27,6 +27,10 @@ typedef struct {
     double hourlyRate;
     ParkingStatus parkingStatus;
     char plateNumber[15];
+	EntryTime exitTime;
+	int dayDifference;
+	double duration; // in hours
+	double totalfee;
 } ParkingRecord;
 void addVehicle(ParkingRecord* records, int* count, int capacity);
 void displayVehicle(const ParkingRecord* records, int count);
@@ -35,4 +39,5 @@ void filterVehicles(const ParkingRecord* records, int count);
 void editVehicle(ParkingRecord* records, int count);
 void deleteVehicle(ParkingRecord* records, int* count);
 void sortVehicles(ParkingRecord* records, int count);
+void checkoutAndPayment(ParkingRecord* records, int count);
 #endif

@@ -3,19 +3,19 @@
 #include <string.h>
 #pragma warning(disable:4996)
 void addVehicle(ParkingRecord* records, int* count, int capacity) {
-    if (*count >=capacity) {
-        printf("Array is full!\n");
-        return;
-    }
+	if (*count >= capacity) {
+		printf("Array is full!\n");
+		return;
+	}
 	printf("Enter your ID: ");
 	scanf("%d", &records[*count].id);
-    printf("Enter your Parking spot: ");
-    scanf("%d", &records[*count].parkingSpot);
-    printf("Enter your Plate Number: ");
-    scanf("%14s", records[*count].plateNumber);
+	printf("Enter your Parking spot: ");
+	scanf("%d", &records[*count].parkingSpot);
+	printf("Enter your Plate Number: ");
+	scanf("%14s", records[*count].plateNumber);
 	printf("Enter your First Name: ");
 	scanf("%29s", records[*count].owner.firstName);
-    printf("Enter your Last Name: ");
+	printf("Enter your Last Name: ");
 	scanf("%29s", records[*count].owner.lastName);
 	printf("Enter your hour: ");
 	scanf("%d", &records[*count].entryTime.hours);
@@ -32,6 +32,11 @@ void addVehicle(ParkingRecord* records, int* count, int capacity) {
 	}
 	records[*count].vehicleType = type;
 	records[*count].parkingStatus = ACTIVE;
+	records[*count].exitTime.hours = 0;
+	records[*count].exitTime.minutes = 0;
+	records[*count].dayDifference = 0;
+	records[*count].duration = 0.0;
+	records[*count].totalfee = 0.0;
 	(*count)++;
 	printf("Vehicle added successfully!\n");
 }
@@ -66,8 +71,15 @@ void displayVehicle(const ParkingRecord* records, int count) {
 			break;
 		}
 		printf("Parking Status: %s\n", records[i].parkingStatus == ACTIVE ? "ACTIVE" : "COMPLETED");
+		if (records[i].parkingStatus == COMPLETED) {
+			printf("Exit Time: %02d:%02d\n", records[i].exitTime.hours, records[i].exitTime.minutes);
+			printf("Day Difference: %d\n", records[i].dayDifference);
+			printf("Duration: %.2lf hours\n", records[i].duration);
+			printf("Total Fee: AZN %.2lf\n", records[i].totalfee);
+		}
 	}
 }
+	
 void searchVehicle(const ParkingRecord* records, int count) {
 	if (count == 0) {
 		printf("No records to search.\n");
@@ -614,4 +626,91 @@ void sortVehicles(ParkingRecord* records, int count) {
 	}
 	printf("Records sorted successfully!\n");
 	displayVehicle(records, count);
+}
+void checkoutAndPayment(ParkingRecord* records, int count) {
+	if (count == 0) {
+		printf("No records available for checkout!\n");
+		return;
+	}
+	int id;
+	printf("Enter the ID of the vehicle to checkout: ");
+	if (scanf("%d", &id) != 1) {
+		printf("Invalid input!\n");
+		return;
+	}
+	int index = -1;
+	for (int i = 0; i < count; i++) {
+		if (records[i].id == id) {
+			index = i;
+			displayVehicle(&records[i], 1);
+			break;
+		}
+	}
+	if (index == -1) {
+		printf("No record found with ID %d.\n", id);
+		return;
+	}
+	if (records[index].parkingStatus == COMPLETED) {
+		printf("Vehicle with ID %d has already been checked out!\n", id);
+		return;
+	}
+	int exithour, exitMinutes,dayDifference;
+	printf("How many times the vehicle stayed in the parking lot after 00:00 ?\n");
+	if (scanf("%d", &dayDifference) != 1) {
+		printf("Invalid input!\n");
+		return;
+	}
+	printf("When vehicle leave the parking lot?\n");
+	if (scanf("%d:%d", &exithour, &exitMinutes) != 2) {
+		printf("Invalid input!\n");
+		return;
+	}
+	if (exithour<0 ||exithour>23)
+	{
+		printf("Invalid hour\n");
+		return;
+	}
+	if (exitMinutes < 0 || exitMinutes > 59) {
+		printf("Invalid minutes\n");
+		return;
+	}
+	if (dayDifference < 0)
+	{
+		printf("Invalid day difference\n");
+		return;
+	}
+	double duration = (exithour - records[index].entryTime.hours + (exitMinutes - records[index].entryTime.minutes) / 60.0) + dayDifference * 24;
+	if (duration < 0) {
+		printf("Invalid exit time! It cannot be earlier than entry time.\n");
+		return;
+	}
+	double totalAmount = records[index].hourlyRate * duration;
+	printf("Vehicle with ID %d stayed for %.2lf hours.\n", id, duration);
+	printf("Total amount to pay: AZN %.2lf\n", totalAmount);
+	int confirm;
+	printf("Confirm payment? (1 for Yes, 0 for No): ");
+	if (scanf("%d", &confirm) != 1) {
+		printf("Invalid input!\n");
+		return;
+	}
+	if (confirm!=1 && confirm!=0)
+	{
+		printf("Invalid confirm number");
+		return;
+	}
+	if (confirm == 1) {
+		records[index].exitTime.hours = exithour;
+		records[index].exitTime.minutes = exitMinutes;
+		records[index].dayDifference = dayDifference;
+		records[index].duration = duration;
+		records[index].totalfee = totalAmount;
+		printf("Payment successful!\n");
+		records[index].parkingStatus = COMPLETED;
+		printf("Vehicle with ID %d checked out successfully!\n", id);
+		return;
+	}
+	else {
+		printf("Payment cancelled.\n");
+		return;
+	}
 }
