@@ -1,14 +1,15 @@
 #ifndef PARKING_H
 #define PARKING_H
-typedef struct {
+typedef struct {  // Stores vehicle owner's personal information
+
     char firstName[30];
     char lastName[30];
 } Owner;
-typedef struct {
+typedef struct {  
     int hours;
     int minutes;
 } EntryTime;
-typedef enum {
+typedef enum {  
     SUV,
 	CAR,
 	MOTORCYCLE,
@@ -18,7 +19,7 @@ typedef enum {
 	ACTIVE,
 	COMPLETED
 } ParkingStatus;
-typedef struct {
+typedef struct {  // Stores all information about a parking record
     int id;
     int parkingSpot;
     VehicleType vehicleType;
@@ -32,7 +33,7 @@ typedef struct {
 	double duration; // in hours
 	double totalfee;
 } ParkingRecord;
-void addVehicle(ParkingRecord* records, int* count, int capacity);
+void addVehicle(ParkingRecord* records, int* count, int capacity);   // Function prototypes
 void displayVehicle(const ParkingRecord* records, int count);
 void searchVehicle(const ParkingRecord* records, int count);
 void filterVehicles(const ParkingRecord* records, int count);

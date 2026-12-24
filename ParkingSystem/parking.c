@@ -3,14 +3,44 @@
 #include <string.h>
 #pragma warning(disable:4996)
 void addVehicle(ParkingRecord* records, int* count, int capacity) {
-	if (*count >= capacity) {
+	if (*count >= capacity) {   // Check if the array has reached its capacity
 		printf("Array is full!\n");
 		return;
 	}
 	printf("Enter your ID: ");
 	scanf("%d", &records[*count].id);
+	if (records[*count].id < 0)
+	{
+		printf("ID cannot be negative!\n");
+		return;
+	}
+	for (int i = 0;i < *count;i++)   // Check for duplicate vehicle ID
+	{
+		if (records[i].id == records[*count].id)
+		{
+			printf("ID already exists!\n");
+			return;
+		}
+	}
+	
 	printf("Enter your Parking spot: ");
 	scanf("%d", &records[*count].parkingSpot);
+	if (records[*count].parkingSpot < 0)
+	{
+		printf("Parking spot cannot be negative!\n");
+		return;
+	}
+	for (int i = 0;i < *count;i++)   // Check if the parking spot is already occupied
+	{
+		if (records[i].parkingSpot == records[*count].parkingSpot)
+		{
+			if (records[i].parkingStatus == ACTIVE)
+			{
+				printf("Parking spot already exists!\n");
+				return;
+			}
+		}
+	}
 	printf("Enter your Plate Number: ");
 	scanf("%14s", records[*count].plateNumber);
 	printf("Enter your First Name: ");
@@ -19,10 +49,25 @@ void addVehicle(ParkingRecord* records, int* count, int capacity) {
 	scanf("%29s", records[*count].owner.lastName);
 	printf("Enter your hour: ");
 	scanf("%d", &records[*count].entryTime.hours);
+	if(records[*count].entryTime.hours < 0 || records[*count].entryTime.hours > 23)
+	{
+		printf("Invalid entry hour!\n");
+		return;
+	}
 	printf("Enter your entry minutes: ");
 	scanf("%d", &records[*count].entryTime.minutes);
+	if(records[*count].entryTime.minutes < 0 || records[*count].entryTime.minutes > 59)
+	{
+		printf("Invalid entry minutes!\n");
+		return;
+	}
 	printf("Enter your hourly rate: AZN ");
 	scanf("%lf", &records[*count].hourlyRate);
+	if (records[*count].hourlyRate < 0)
+	{
+		printf("Hourly rate cannot be negative!\n");
+		return;
+	}
 	printf("Enter your vehicle type (0 for SUV, 1 for CAR, 2 for MOTORCYCLE, 3 for VAN): ");
 	int type;
 	scanf("%d", &type);
@@ -32,7 +77,7 @@ void addVehicle(ParkingRecord* records, int* count, int capacity) {
 	}
 	records[*count].vehicleType = type;
 	records[*count].parkingStatus = ACTIVE;
-	records[*count].exitTime.hours = 0;
+	records[*count].exitTime.hours = 0;  // Initialize payment information for the new vehicle
 	records[*count].exitTime.minutes = 0;
 	records[*count].dayDifference = 0;
 	records[*count].duration = 0.0;
@@ -46,7 +91,7 @@ void displayVehicle(const ParkingRecord* records, int count) {
 		return;
 	}
 	for (int i = 0; i < count; i++) {
-		printf("ID: %d\n", records[i].id);
+		printf("ID: %d\n", records[i].id);  // Display all stored parking records
 		printf("Parking Spot: %d\n", records[i].parkingSpot);
 		printf("Plate Number: %s\n", records[i].plateNumber);
 		printf("Owner: %s %s\n", records[i].owner.firstName, records[i].owner.lastName);
@@ -71,7 +116,9 @@ void displayVehicle(const ParkingRecord* records, int count) {
 			break;
 		}
 		printf("Parking Status: %s\n", records[i].parkingStatus == ACTIVE ? "ACTIVE" : "COMPLETED");
-		if (records[i].parkingStatus == COMPLETED) {
+
+
+		if (records[i].parkingStatus == COMPLETED) {   // Display payment details only for completed records
 			printf("Exit Time: %02d:%02d\n", records[i].exitTime.hours, records[i].exitTime.minutes);
 			printf("Day Difference: %d\n", records[i].dayDifference);
 			printf("Duration: %.2lf hours\n", records[i].duration);
@@ -80,12 +127,12 @@ void displayVehicle(const ParkingRecord* records, int count) {
 	}
 }
 	
-void searchVehicle(const ParkingRecord* records, int count) {
+void searchVehicle(const ParkingRecord* records, int count) {   // search based on the selected attribute
 	if (count == 0) {
 		printf("No records to search.\n");
 		return;
 	}
-	int choice;
+	int choice;   
 	printf("1. Search by ID\n");
 	printf("2. Search by Plate Number\n");
 	printf("3. Search by Parking Spot\n");
@@ -383,7 +430,7 @@ void filterVehicles(const ParkingRecord* records, int count) {
 	int dayDifference = 0;
 	double duration = 0;
 	double totalFee = 0;
-	printf("Filter by Vehicle Type? (1 for Yes, 0 for No): ");
+	printf("Filter by Vehicle Type? (1 for Yes, 0 for No): ");  // Check each record against the selected criteria
 	scanf("%d", &useType);
 	if (useType == 1) {
 		printf("Enter Vehicle Type to search (0 for SUV, 1 for CAR, 2 for MOTORCYCLE, 3 for VAN): ");
@@ -469,7 +516,7 @@ void filterVehicles(const ParkingRecord* records, int count) {
 		scanf("%lf", &totalFee);
 	}
 	int found = 0;
-	for (int i = 0; i < count; i++) {
+	for (int i = 0; i < count; i++) {   // Display records that match all selected filters
 		int match = 1;
 		if ((useExitTime || useDayDifference || useDuration || useTotalFee)
 			&& records[i].parkingStatus != COMPLETED) {
@@ -551,6 +598,11 @@ void editVehicle(ParkingRecord* records, int count) {
 		printf("No record found with ID %d.\n", id);
 		return;
 	}
+	if (records[index].parkingStatus == COMPLETED) {  // Prevent editing of completed parking records
+
+		printf("Completed records cannot be edited!\n");
+		return;
+	}
 	printf("Editing vehicle with ID %d:\n", id);
 	printf("1.Change Plate Number\n");
 	printf("2.Change Parking Spot\n");
@@ -560,11 +612,10 @@ void editVehicle(ParkingRecord* records, int count) {
 	printf("6.Change Entry Hour\n");
 	printf("7.Change Entry Minutes\n");
 	printf("8.Change Hourly Rate\n");
-	printf("9.Change Parking Status\n");
-	printf("10.Back to Main Menu\n");
+	printf("9.Back to Main Menu\n");
 	int type;
 	scanf("%d", &type);
-	if (type < 1 || type > 10) {
+	if (type < 1 || type > 9) {
 		printf("Invalid option!\n");
 		return;
 	}
@@ -573,10 +624,26 @@ void editVehicle(ParkingRecord* records, int count) {
 			printf("Enter new Plate Number: ");
 			scanf("%14s", records[index].plateNumber);
 			break;
-		case 2:
+		case 2: {
+			int newParkingSpot;
 			printf("Enter new Parking Spot: ");
-			scanf("%d", &records[index].parkingSpot);
+			scanf("%d", &newParkingSpot);
+			if (newParkingSpot < 0)
+			{
+				printf("Parking spot cannot be negative!\n");
+				return;
+			}
+			for (int i = 0; i < count; i++)   // Validate the new parking spot before updating
+			{
+				if (i != index && records[i].parkingSpot == newParkingSpot && records[i].parkingStatus == ACTIVE)
+				{
+					printf("Parking spot already exists!\n");
+					return;
+				}
+			}
+			records[index].parkingSpot = newParkingSpot;
 			break;
+		}
 		case 3:
 			printf("Enter new First Name: ");
 			scanf("%29s", records[index].owner.firstName);
@@ -608,16 +675,6 @@ void editVehicle(ParkingRecord* records, int count) {
 			scanf("%lf", &records[index].hourlyRate);
 			break;
 		case 9:
-			printf("Enter new Parking Status (0 for Active, 1 for Completed): ");
-			a = -1;
-			scanf("%d", &a);
-			if (a < 0 || a > 1) {
-				printf("Invalid Parking Status!\n");
-				return;
-			}
-			records[index].parkingStatus = a;
-			break;
-		case 10:
 			return;
 		default:
 			printf("Invalid option!\n");
@@ -633,7 +690,7 @@ void deleteVehicle(ParkingRecord* records, int* count) {
 	printf("Enter the ID of the vehicle to delete: ");
 	scanf("%d", &id);
 	int index = -1;
-	for (int i = 0; i < *count; i++) {
+	for (int i = 0; i < *count; i++) {   // Shift remaining records to fill the deleted record's position
 		if (records[i].id == id) {
 			index = i;
 			break;
@@ -649,7 +706,7 @@ void deleteVehicle(ParkingRecord* records, int* count) {
 	(*count)--;
 	printf("Vehicle with ID %d deleted successfully!\n", id);
 }
-void sortVehicles(ParkingRecord* records, int count) {
+void sortVehicles(ParkingRecord* records, int count) { // Sort records using the Bubble Sort algorithm
 	if (count == 0) {
 		printf("No records available to sort!\n");
 		return;
@@ -686,16 +743,16 @@ void sortVehicles(ParkingRecord* records, int count) {
 	{
 		return;
 	}
-	for (int i = 0; i < count - 1; i++) {
+	for (int i = 0; i < count - 1; i++) {    // Compare adjacent records based on the selected attribute
 		for (int j = 0; j < count - i - 1; j++) {
 			int swapneeded = 0;
-			switch (choice) {
+			switch (choice) {// Move active records after completed records when sorting payment details
 				if (choice >= 11 && choice <= 14 &&
 					records[j].parkingStatus == ACTIVE &&
 					records[j + 1].parkingStatus == COMPLETED) {
 					swapneeded = 1;
 				}
-			case 1:
+			case 1:  // Swap the entire parking records
 				if (records[j].id > records[j + 1].id) {
 					swapneeded = 1;
 				}
@@ -814,12 +871,12 @@ void checkoutAndPayment(ParkingRecord* records, int count) {
 		printf("No record found with ID %d.\n", id);
 		return;
 	}
-	if (records[index].parkingStatus == COMPLETED) {
+	if (records[index].parkingStatus == COMPLETED) { // Prevent repeated payment for completed records
 		printf("Vehicle with ID %d has already been checked out!\n", id);
 		return;
 	}
 	int exithour, exitMinutes,dayDifference;
-	printf("How many times the vehicle stayed in the parking lot after 00:00 ?\n");
+	printf("How many times the vehicle stayed in the parking lot after 00:00 ?\n");  // Calculate parking duration including the day difference
 	if (scanf("%d", &dayDifference) != 1) {
 		printf("Invalid input!\n");
 		return;
@@ -843,12 +900,12 @@ void checkoutAndPayment(ParkingRecord* records, int count) {
 		printf("Invalid day difference\n");
 		return;
 	}
-	double duration = (exithour - records[index].entryTime.hours + (exitMinutes - records[index].entryTime.minutes) / 60.0) + dayDifference * 24;
+	double duration = (exithour - records[index].entryTime.hours + (exitMinutes - records[index].entryTime.minutes) / 60.0) + dayDifference * 24; 
 	if (duration < 0) {
 		printf("Invalid exit time! It cannot be earlier than entry time.\n");
 		return;
 	}
-	double totalAmount = records[index].hourlyRate * duration;
+	double totalAmount = records[index].hourlyRate * duration;  // Calculate total payment based on duration and hourly rate
 	printf("Vehicle with ID %d stayed for %.2lf hours.\n", id, duration);
 	printf("Total amount to pay: AZN %.2lf\n", totalAmount);
 	int confirm;

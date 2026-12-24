@@ -8,14 +8,16 @@ int main(int argc, char* argv[])
 {
 	int count = 0;
 	int capacity = 100;
-	ParkingRecord* records = malloc(capacity * sizeof(ParkingRecord));
+	ParkingRecord* records = malloc(capacity * sizeof(ParkingRecord));   // Allocate memory dynamically for parking records
 	if (records == NULL) {
 		printf("Memory allocation failed!\n");
 		return 1;
 	}
 	
-	loadRecordsFromFile(records, &count, capacity);
-	if (argc == 2) {
+	loadRecordsFromFile(records, &count, capacity);   // Load existing records from the file
+
+
+	if (argc == 2) {    // Handle command-line arguments
 		if (strcmp(argv[1], "--count") == 0) {
 			printf("Total records: %d\n", count);
 		}
@@ -36,7 +38,7 @@ int main(int argc, char* argv[])
 		return 1;
 	}
 	int choice;
-	do {
+	do {    // Display the main menu and process user choices
 		printf("==== Welcome to the Parking System! ====\n");
 		printf("1. Add Vehicle\n");
 		printf("2. Search Vehicles\n");
@@ -94,7 +96,7 @@ int main(int argc, char* argv[])
 			printf("Invalid choice!\n");
 		}
 	} while (choice != 0);
-	saveRecordsToFile(records, count);
+	saveRecordsToFile(records, count);   // Save records before exiting the program
 	free(records);
 	return 0;
 }
